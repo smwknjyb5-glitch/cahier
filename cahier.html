@@ -1,0 +1,175 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كراسة قابلة للطبع A5</title>
+<meta name="description" content="صمّم كراستك بحجم A5 واطبعها مطوية: مربعات، سيس، أسطر، نقاط، مع صورة غلاف من اختيارك.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كراسة قابلة للطبع A5">
+<meta property="og:description" content="اختر عدد الصفحات ومقاس المربعات وصورة الغلاف، ثم احفظها PDF أو اطبعها مطوية.">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/kurrasa-facebook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://USERNAME.github.io/REPO/kurrasa-qabila-liltiba3a.html">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1f2a37;--paper:#fbfaf7;--bar:#e9e5dc;--acc:#0f766e;--line:#cfc8b8}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bar);color:var(--ink)}
+#ui{background:var(--paper);border-bottom:2px solid var(--line);padding:14px 14px 10px}
+h1{font-size:1.25rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:3px;font-size:.85rem}
+input,select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+input[type=color]{padding:2px;height:36px}
+input[type=checkbox]{width:18px;height:18px}
+.chk{flex-direction:row;align-items:center;gap:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{font:inherit;padding:9px 16px;border:0;border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+#info{font-size:.82rem;color:#555;flex:1;min-width:200px}
+#out{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:14px;zoom:.5}
+@media(min-width:900px){#out{zoom:.7}}
+.page{position:relative;width:148mm;height:210mm;background:#fff;overflow:hidden;flex:none}
+.page svg{position:absolute;inset:0;width:148mm;height:210mm}
+.side{position:relative;display:flex;direction:ltr;width:297mm;height:210mm;background:#fff;box-shadow:0 1px 6px #0003;flex:none}
+.side .page{box-shadow:none}
+.side::before,.side::after{content:"";position:absolute;left:148.5mm;width:0;border-left:.25mm dashed #aaa;height:3mm;z-index:3}
+.side::before{top:0}.side::after{bottom:0}
+.single{box-shadow:0 1px 6px #0003}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.cover img{position:absolute;inset:0;width:100%;height:100%}
+.cover .t{position:relative;margin:0 0 6mm;padding:5mm 6mm;text-align:center;width:calc(100% - 20mm);color:#fff;border-radius:2mm}
+.info{position:relative;margin:0 0 12mm;width:calc(100% - 20mm);background:rgba(255,255,255,.95);color:#1f2a37;border-radius:2mm;padding:2mm 5mm;font-size:4.2mm}
+.info div{display:flex;gap:2mm;align-items:flex-end;margin:3.2mm 0}
+.info i{font-style:normal;font-weight:bold;white-space:nowrap}
+.info u{flex:1;min-height:5.5mm;border-bottom:.3mm dotted #666;text-decoration:none;padding:0 1mm}
+.cover .t b{display:block;font-size:9mm;line-height:1.3}
+.cover .t span{display:block;font-size:4.5mm;margin-top:1.5mm;opacity:.95}
+.hint{font-size:.78rem;color:#7a5b00;background:#fff6dc;border:1px solid #ecd9a0;border-radius:6px;padding:6px 9px;margin-top:10px}
+@media print{
+ body{background:#fff}
+ #ui,.hint{display:none}
+ #out{display:block;padding:0;zoom:1;gap:0}
+ .side,.page,.single{box-shadow:none;break-after:page;page-break-after:always}
+ #out>*:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+<style id="pg">@page{size:297mm 210mm;margin:0}</style>
+</head>
+<body>
+<div id="ui">
+ <h1>كراسة قابلة للطبع (A5)</h1>
+ <div class="grid">
+  <label>عدد الصفحات الداخلية<input id="n" type="number" min="1" max="300" value="32"></label>
+  <label>نوع الورق
+   <select id="type">
+    <option value="grid">مربعات</option>
+    <option value="seyes">سيس (فرنسي)</option>
+    <option value="lines">أسطر</option>
+    <option value="dots">نقاط</option>
+    <option value="blank">أبيض</option>
+   </select></label>
+  <label>مقاس المربع / السطر (مم)<input id="s" type="number" min="2" max="20" step="0.5" value="5"></label>
+  <label>الهامش (مم)<input id="m" type="number" min="0" max="25" step="1" value="8"></label>
+  <label>لون الخطوط<input id="c" type="color" value="#9db4c9"></label>
+  <label>سُمك الخط (مم)<input id="w" type="number" min="0.05" max="0.6" step="0.05" value="0.15"></label>
+  <label>صورة الغلاف<input id="img" type="file" accept="image/*"></label>
+  <label>عنوان الغلاف<input id="title" type="text" value="كراسة"></label>
+  <label>عنوان فرعي<input id="sub" type="text" placeholder="المادة / الاسم"></label>
+  <label>لون الغلاف<input id="cc" type="color" value="#0f766e"></label>
+  <label>طريقة الطباعة
+   <select id="mode">
+    <option value="booklet">كراسة مطوية (A4 أفقي، صفحتان في الورقة)</option>
+    <option value="single">صفحات A5 منفردة</option>
+   </select></label>
+  <label>اتجاه التجليد
+   <select id="dir"><option value="rtl">عربي (الكعب يمين)</option><option value="ltr">لاتيني (الكعب يسار)</option></select></label>
+  <label>الاسم<input id="nm" type="text"></label>
+  <label>اللقب<input id="ln" type="text"></label>
+  <label>العنوان<input id="ad" type="text"></label>
+  <label>رقم الهاتف<input id="ph" type="text" inputmode="tel"></label>
+  <label>مكان بطاقة المعلومات
+   <select id="ipos"><option value="front">الغلاف الأمامي</option><option value="back">الغلاف الخلفي</option></select></label>
+  <label class="chk"><input id="showi" type="checkbox" checked>إظهار بطاقة المعلومات</label>
+  <label class="chk"><input id="num" type="checkbox" checked>ترقيم الصفحات</label>
+  <label class="chk"><input id="showt" type="checkbox" checked>إظهار العنوان فوق الصورة</label>
+ </div>
+ <div class="btns">
+  <button id="print">طباعة / حفظ PDF</button>
+  <button class="alt" id="refresh">تحديث المعاينة</button>
+  <div id="info"></div>
+ </div>
+ <div class="hint">للحفظ: اختر «حفظ كـ PDF» في نافذة الطباعة. في الطباعة على الوجهين اختر «القلب على الحافة القصيرة». اجعل الهوامش «بدون» والمقياس 100%.</div>
+</div>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+let cover='';
+$('img').onchange=e=>{const f=e.target.files[0];if(!f){cover='';build();return}const r=new FileReader();r.onload=()=>{cover=r.result;build()};r.readAsDataURL(f)};
+function ruling(){
+ const W=148,H=210,t=$('type').value,s=+$('s').value||5,m=+$('m').value||0,c=$('c').value,w=+$('w').value||.15;
+ if(t==='blank')return '';
+ const bottom=$('num').checked?7:0;
+ const cols=Math.max(1,Math.floor((W-2*m)/s)),rows=Math.max(1,Math.floor((H-2*m-bottom)/s));
+ const x0=(W-cols*s)/2,y0=m,x1=x0+cols*s,y1=y0+rows*s;
+ let d='',extra='';
+ if(t==='grid'){for(let i=0;i<=cols;i++)d+=`M${x0+i*s} ${y0}V${y1}`;for(let j=0;j<=rows;j++)d+=`M${x0} ${y0+j*s}H${x1}`}
+ else if(t==='lines'){for(let j=1;j<=rows;j++)d+=`M${x0} ${y0+j*s}H${x1}`}
+ else if(t==='seyes'){
+  let minor='';
+  for(let j=0;j<=rows;j++){d+=`M${x0} ${y0+j*s}H${x1}`;if(j<rows)for(let k=1;k<4;k++)minor+=`M${x0} ${y0+j*s+k*s/4}H${x1}`}
+  for(let i=0;i<=cols;i++)d+=`M${x0+i*s} ${y0}V${y1}`;
+  extra=`<path d="${minor}" stroke="${c}" stroke-width="${w*.6}" opacity=".6" fill="none"/>`}
+ else if(t==='dots'){let dots='';for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++)dots+=`<circle cx="${x0+i*s}" cy="${y0+j*s}" r="${Math.max(.2,w*2)}"/>`;return `<g fill="${c}">${dots}</g>`}
+ return `${extra}<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+}
+function inner(num){
+ const n=$('num').checked&&num?`<text x="74" y="204" text-anchor="middle" font-size="3.6" fill="#777" font-family="sans-serif">${num}</text>`:'';
+ return `<div class="page"><svg viewBox="0 0 148 210" xmlns="http://www.w3.org/2000/svg">${ruling()}${n}</svg></div>`;
+}
+function esc(s){return s.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]))}
+function info(pos){
+ if(!$('showi').checked||$('ipos').value!==pos)return '';
+ const f=[['الاسم','nm'],['اللقب','ln'],['العنوان','ad'],['الهاتف','ph']];
+ return `<div class="info">${f.map(([l,id])=>`<div><i>${l}:</i><u>${esc($(id).value.trim())}</u></div>`).join('')}</div>`;
+}
+function front(){
+ const cc=$('cc').value,tt=$('title').value.trim(),st=$('sub').value.trim();
+ const img=cover?`<img src="${cover}" alt="" style="object-fit:cover">`:'';
+ const box=($('showt').checked||!cover)&&(tt||st)?`<div class="t" style="background:${cover?cc+'d9':'transparent'}"><b>${esc(tt)}</b>${st?`<span>${esc(st)}</span>`:''}</div>`:'';
+ return `<div class="page cover" style="background:${cc}">${img}${box}${info('front')}</div>`;
+}
+function back(){return `<div class="page cover" style="background:${$('cc').value}">${info('back')}</div>`}
+function build(){
+ const innerN=Math.max(1,Math.min(300,parseInt($('n').value)||1));
+ const total=innerN+2,N=Math.ceil(total/4)*4,mode=$('mode').value,rtl=$('dir').value==='rtl';
+ const pages=[front()];
+ for(let i=1;i<=innerN;i++)pages.push(inner(i));
+ for(let i=total;i<N;i++)pages.push(inner(0));
+ pages.push(back());
+ let html='';
+ if(mode==='single'){
+  $('pg').textContent='@page{size:148mm 210mm;margin:0}';
+  pages.forEach(p=>html+=p.replace('class="page','class="page single'));
+  $('info').textContent=`${N} صفحة A5 (الغلاف والخلفية مشمولان).`;
+ }else{
+  $('pg').textContent='@page{size:297mm 210mm;margin:0}';
+  for(let i=0;i<N/4;i++){
+   const fa=rtl?[2*i,N-1-2*i]:[N-1-2*i,2*i];
+   const fb=rtl?[N-2-2*i,2*i+1]:[2*i+1,N-2-2*i];
+   html+=`<div class="side">${pages[fa[0]]}${pages[fa[1]]}</div><div class="side">${pages[fb[0]]}${pages[fb[1]]}</div>`;
+  }
+  $('info').textContent=`${N/4} ورقة A4 (${N/2} وجهًا). اطبعها على الوجهين ثم اطوِها من المنتصف.`+(N>total?` أُضيفت ${N-total} صفحة فارغة لإكمال مضاعف الأربعة.`:'');
+ }
+ $('out').innerHTML=html;
+}
+document.querySelectorAll('#ui input:not([type=file]),#ui select').forEach(e=>e.addEventListener('input',build));
+$('refresh').onclick=build;
+$('print').onclick=()=>{build();setTimeout(()=>window.print(),150)};
+build();
+</script>
+</body>
+</html>
